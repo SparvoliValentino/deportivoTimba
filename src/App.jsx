@@ -14,6 +14,7 @@ import Pitch from "./components/Pitch";
 import PlayerList from "./components/PlayerList";
 import FormationSelector from "./components/FormationSelector";
 import Bench from "./components/Bench";
+import PlayerPickerModal from "./components/PlayerPickerModal";
 import "./App.css";
 
 const BENCH_SLOTS = ["BANCO-0", "BANCO-1", "BANCO-2", "BANCO-3", "BANCO-4"];
@@ -23,6 +24,7 @@ function App() {
   const [currentFormation, setCurrentFormation] = useState(FORMATIONS[0]);
   const [assignedPlayers, setAssignedPlayers] = useState({});
   const [activePlayer, setActivePlayer] = useState(null);
+  const [pickerZone, setPickerZone] = useState(null);
 
   const sensors = useSensors(
     useSensor(PointerSensor, {
@@ -54,7 +56,6 @@ function App() {
 
     const overId = String(over.id);
 
-    // Acepta tanto field positions (DEF-0) como bench (BANCO-0)
     if (overId.includes("-")) {
       setAssignedPlayers((prev) => {
         const cleaned = Object.fromEntries(
@@ -72,6 +73,23 @@ function App() {
       return next;
     });
   };
+
+  const handleEmptySlotTap = (zoneId) => {
+    setPickerZone(zoneId);
+  };
+
+  const handlePickerSelect = (player) => {
+    if (!pickerZone) return;
+    setAssignedPlayers((prev) => {
+      const cleaned = Object.fromEntries(
+        Object.entries(prev).filter(([, p]) => p?.id !== player.id)
+      );
+      return { ...cleaned, [pickerZone]: player };
+    });
+    setPickerZone(null);
+  };
+
+  const availablePlayers = PLAYERS.filter((p) => !assignedPlayerIds.has(p.id));
 
   return (
     <DndContext
@@ -91,11 +109,13 @@ function App() {
               formation={currentFormation}
               assignedPlayers={assignedPlayers}
               onRemove={handleRemove}
+              onEmptySlotTap={handleEmptySlotTap}
             />
             <Bench
               slots={BENCH_SLOTS}
               assignedPlayers={assignedPlayers}
               onRemove={handleRemove}
+              onEmptySlotTap={handleEmptySlotTap}
             />
           </section>
 
@@ -114,13 +134,24 @@ function App() {
 
         <DragOverlay>
           {activePlayer ? (
-            <div className="drag-overlay" data-role={activePlayer.position.split("/")[0]}>
+            <div
+              className="drag-overlay"
+              data-role={activePlayer.position.split("/")[0]}
+            >
               <span className="player-number">{activePlayer.number}</span>
               <span>{activePlayer.name}</span>
             </div>
           ) : null}
         </DragOverlay>
       </div>
+
+      {pickerZone && (
+        <PlayerPickerModal
+          players={availablePlayers}
+          onSelect={handlePickerSelect}
+          onClose={() => setPickerZone(null)}
+        />
+      )}
     </DndContext>
   );
 }

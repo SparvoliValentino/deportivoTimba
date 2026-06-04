@@ -5,15 +5,13 @@
 html,
 body {
   margin: 0;
-  height: 100%;
 }
 
 .app {
-  height: 100dvh;
   display: flex;
   flex-direction: column;
   background: #f0f2f5;
-  overflow: hidden;
+  min-height: 100dvh;
 }
 
 header {
@@ -29,13 +27,11 @@ header h1 {
   font-size: 0.95rem;
 }
 
-/* ── Mobile: pitch occupies top portion, rest scrolls ── */
+/* ── Mobile: pitch height fijo, resto fluye naturalmente ── */
 .layout {
   display: flex;
   flex-direction: column;
   flex: 1;
-  min-height: 0;
-  overflow: hidden;
 }
 
 .field-section {
@@ -46,18 +42,14 @@ header h1 {
 
 .pitch-wrapper {
   width: 100%;
-  /* Ocupa 58% del viewport en mobile */
-  height: 58dvh;
+  height: 56dvh;
 }
 
 .sidebar {
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
   padding: 0.5rem;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
 /* ── Formation buttons ── */
@@ -107,11 +99,6 @@ header h1 {
 
 /* ── Desktop (≥769px) ── */
 @media (min-width: 769px) {
-  .app {
-    height: 100vh;
-    overflow: auto;
-  }
-
   header h1 {
     font-size: 1.25rem;
   }
@@ -125,7 +112,6 @@ header h1 {
     padding: 1.5rem 2rem;
     gap: 1.5rem;
     align-items: flex-start;
-    overflow: visible;
   }
 
   .field-section {
@@ -135,7 +121,7 @@ header h1 {
 
   .pitch-wrapper {
     height: auto;
-    aspect-ratio: 100 / 75;
+    aspect-ratio: 100 / 110;
     max-width: 560px;
     margin: 0 auto;
     width: 100%;
@@ -145,7 +131,6 @@ header h1 {
     width: 260px;
     flex-shrink: 0;
     padding: 0;
-    overflow-y: visible;
     gap: 0.75rem;
   }
 

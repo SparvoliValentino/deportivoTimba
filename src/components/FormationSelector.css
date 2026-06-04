@@ -1,0 +1,39 @@
+.formation-selector {
+  margin-bottom: 1rem;
+}
+
+.formation-selector label {
+  display: block;
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.formation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.formation-buttons button {
+  padding: 0.4rem 0.75rem;
+  border: 2px solid #ddd;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+  transition: all 0.15s;
+}
+
+.formation-buttons button:hover {
+  border-color: #1a472a;
+  color: #1a472a;
+}
+
+.formation-buttons button.active {
+  background: #1a472a;
+  border-color: #1a472a;
+  color: #fff;
+}

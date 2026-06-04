@@ -1,0 +1,147 @@
+.bench {
+  background: #fff;
+  border-radius: 10px;
+  padding: 0.5rem;
+  flex-shrink: 0;
+}
+
+.bench-title {
+  margin: 0 0 0.4rem;
+  color: #1a472a;
+  font-size: 0.8rem;
+}
+
+.bench-slots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.3rem;
+}
+
+.bench-slot {
+  min-width: 0;
+  height: 52px;
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  background: #f8f8f8;
+  touch-action: none;
+}
+
+.bench-slot.over {
+  background: rgba(255, 230, 0, 0.25);
+  border-color: #f39c12;
+}
+
+.bench-slot.occupied {
+  border-color: transparent;
+  background: transparent;
+}
+
+.slot-label {
+  font-size: 0.55rem;
+  color: #bbb;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.bench-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  background: #6c3483;
+  color: #fff;
+  padding: 3px 4px;
+  border-radius: 10px;
+  font-size: 0.6rem;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  justify-content: center;
+}
+
+.bench-player[data-role="ARQ"] { background: #f39c12; }
+.bench-player[data-role="DEF"] { background: #2980b9; }
+.bench-player[data-role="EXT"] { background: #8e44ad; }
+.bench-player[data-role="MID"] { background: #27ae60; }
+.bench-player[data-role="DEL"] { background: #c0392b; }
+
+.bench-player .player-number {
+  min-width: 18px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.6rem;
+  flex-shrink: 0;
+}
+
+.bench-player .player-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  max-width: 100%;
+  text-align: center;
+  font-size: 0.58rem;
+}
+
+.bench-player .remove-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+.bench-player {
+  position: relative;
+  overflow: visible;
+}
+
+.bench-player .remove-btn:hover {
+  color: #fff;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .bench {
+    border-radius: 12px;
+    padding: 0.75rem;
+  }
+
+  .bench-slots {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.4rem;
+  }
+
+  .bench-slot {
+    height: 50px;
+  }
+
+  .bench-player {
+    flex-direction: row;
+    padding: 3px 6px 3px 3px;
+    font-size: 0.7rem;
+    border-radius: 12px;
+    justify-content: flex-start;
+  }
+
+  .bench-player .player-name {
+    max-width: unset;
+    font-size: 0.7rem;
+  }
+}

@@ -1,0 +1,141 @@
+.pitch-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pitch-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.positions-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.drop-zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 66px;
+  height: 30px;
+  border: 2px dashed rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+  pointer-events: all;
+  background: rgba(0, 0, 0, 0.18);
+  touch-action: none;
+}
+
+.drop-zone.over {
+  background: rgba(255, 230, 0, 0.45);
+  border-color: #ffe600;
+}
+
+.drop-zone.occupied {
+  border-color: transparent;
+  background: transparent;
+}
+
+.position-hint {
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.player-chip {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  background: #1a472a;
+  color: #fff;
+  padding: 2px 7px 2px 2px;
+  border-radius: 14px;
+  font-size: 0.66rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+}
+
+.player-chip[data-role="ARQ"] { background: #f39c12; }
+.player-chip[data-role="DEF"] { background: #2980b9; }
+.player-chip[data-role="EXT"] { background: #8e44ad; }
+.player-chip[data-role="MID"] { background: #27ae60; }
+.player-chip[data-role="DEL"] { background: #c0392b; }
+.player-chip[data-role="FWD"] { background: #c0392b; }
+
+.player-chip .player-number {
+  width: 18px;
+  height: 18px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.6rem;
+  flex-shrink: 0;
+}
+
+.player-chip .player-name {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-chip .remove-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 1px;
+  margin-left: 1px;
+  flex-shrink: 0;
+}
+
+.player-chip .remove-btn:hover {
+  color: #fff;
+}
+
+/* Desktop */
+@media (min-width: 769px) {
+  .pitch-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .drop-zone {
+    width: 82px;
+    height: 34px;
+  }
+
+  .position-hint {
+    font-size: 0.7rem;
+  }
+
+  .player-chip {
+    gap: 4px;
+    padding: 4px 8px 4px 4px;
+    font-size: 0.75rem;
+  }
+
+  .player-chip .player-number {
+    width: 22px;
+    height: 22px;
+    font-size: 0.7rem;
+  }
+
+  .player-chip .player-name {
+    max-width: 52px;
+  }
+}

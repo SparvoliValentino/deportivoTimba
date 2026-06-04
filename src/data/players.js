@@ -19,4 +19,5 @@ export const PLAYERS = [
   { id: 18, name: "Tomi", number: 18, position: "DEF/EXT" },
   { id: 19, name: "Leo Grosso", number: 19, position: "DEF" },
   { id: 20, name: "Lauri", number: 20, position: "EXT/DEL" },
+  { id: 21, name: "Enzo N", number: 21, position: "EXT" },
 ];

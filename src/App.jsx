@@ -17,7 +17,7 @@ import Bench from "./components/Bench";
 import PlayerPickerModal from "./components/PlayerPickerModal";
 import "./App.css";
 
-const BENCH_SLOTS = ["BANCO-0", "BANCO-1", "BANCO-2", "BANCO-3", "BANCO-4"];
+const BENCH_SLOTS = ["BANCO-0", "BANCO-1", "BANCO-2", "BANCO-3", "BANCO-4", "BANCO-5", "BANCO-6"];
 
 function App() {
   const [authenticated, setAuthenticated] = useState(false);

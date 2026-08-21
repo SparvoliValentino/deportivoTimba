@@ -5,8 +5,11 @@
 .formation-selector label {
   display: block;
   font-size: 0.875rem;
-  color: #666;
+  color: var(--timba-muted);
   margin-bottom: 0.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
 
 .formation-buttons {
@@ -17,23 +20,23 @@
 
 .formation-buttons button {
   padding: 0.4rem 0.75rem;
-  border: 2px solid #ddd;
-  background: #fff;
+  border: 2px solid var(--timba-cream-line);
+  background: var(--timba-paper);
   border-radius: 8px;
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #333;
+  color: var(--timba-ink);
   transition: all 0.15s;
 }
 
 .formation-buttons button:hover {
-  border-color: #1a472a;
-  color: #1a472a;
+  border-color: var(--timba-gold);
+  color: var(--timba-red);
 }
 
 .formation-buttons button.active {
-  background: #1a472a;
-  border-color: #1a472a;
-  color: #fff;
+  background: var(--timba-red);
+  border-color: var(--timba-gold);
+  color: var(--timba-gold-soft);
 }

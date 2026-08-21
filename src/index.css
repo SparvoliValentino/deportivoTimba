@@ -1,7 +1,48 @@
+/* ── Deportivo Timba crest palette ──────────────────────────────
+   Sampled from the club crest: gold shield border, deep black
+   field, burgundy panels, roulette green and cream backdrop.     */
+:root {
+  --timba-black: #12100f;
+  --timba-black-soft: #1f1b18;
+  --timba-charcoal: #26211d;
+
+  --timba-red: #6e1219;
+  --timba-red-bright: #b02a2a;
+  --timba-red-deep: #4d0d13;
+
+  --timba-gold: #c9a24a;
+  --timba-gold-dark: #a8802a;
+  --timba-gold-soft: #e0c383;
+
+  --timba-cream: #f7ecdc;
+  --timba-cream-soft: #eee0c9;
+  --timba-cream-line: #ded0b8;
+
+  /* Neutral surfaces — kept free of the cream tint so the page never
+     reads as a yellow wash. Cream is reserved for panels and accents. */
+  --timba-paper: #ffffff;
+  --timba-canvas: #f4f4f6;
+
+  --timba-green: #0d5c34;
+  --timba-green-deep: #0a4a2a;
+
+  --timba-ink: #2a2320;
+  --timba-muted: #8a7a67;
+
+  /* Role accents — drawn from the roulette wheel vocabulary */
+  --role-arq: var(--timba-gold-dark);
+  --role-def: var(--timba-charcoal);
+  --role-ext: var(--timba-green);
+  --role-mid: var(--timba-red);
+  --role-del: var(--timba-red-bright);
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  background: var(--timba-canvas);
+  color: var(--timba-ink);
 }
 
 #root {

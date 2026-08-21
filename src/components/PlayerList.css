@@ -1,14 +1,17 @@
 .player-list {
-  background: #fff;
+  background: var(--timba-cream-soft);
+  border: 2px solid var(--timba-gold);
   border-radius: 10px;
   padding: 0.6rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
 .player-list h3 {
   margin: 0 0 0.4rem;
-  color: #1a472a;
+  color: var(--timba-red);
   font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
 }
 
 .players-grid {
@@ -26,7 +29,7 @@
   cursor: grab;
   user-select: none;
   font-size: 0.82rem;
-  background: #f8f8f8;
+  background: var(--timba-paper);
   border: 2px solid transparent;
   touch-action: none;
 }
@@ -40,21 +43,21 @@
   opacity: 0.4;
 }
 
-.player-card[data-role="ARQ"] { border-left: 3px solid #f39c12; }
-.player-card[data-role="DEF"] { border-left: 3px solid #2980b9; }
-.player-card[data-role="EXT"] { border-left: 3px solid #8e44ad; }
-.player-card[data-role="MID"] { border-left: 3px solid #27ae60; }
-.player-card[data-role="DEL"] { border-left: 3px solid #c0392b; }
-.player-card[data-role^="DEF"] { border-left: 3px solid #2980b9; }
-.player-card[data-role^="MID"] { border-left: 3px solid #27ae60; }
-.player-card[data-role^="EXT"] { border-left: 3px solid #8e44ad; }
-.player-card[data-role^="DEL"] { border-left: 3px solid #c0392b; }
+.player-card[data-role="ARQ"] { border-left: 3px solid var(--role-arq); }
+.player-card[data-role="DEF"] { border-left: 3px solid var(--role-def); }
+.player-card[data-role="EXT"] { border-left: 3px solid var(--role-ext); }
+.player-card[data-role="MID"] { border-left: 3px solid var(--role-mid); }
+.player-card[data-role="DEL"] { border-left: 3px solid var(--role-del); }
+.player-card[data-role^="DEF"] { border-left: 3px solid var(--role-def); }
+.player-card[data-role^="MID"] { border-left: 3px solid var(--role-mid); }
+.player-card[data-role^="EXT"] { border-left: 3px solid var(--role-ext); }
+.player-card[data-role^="DEL"] { border-left: 3px solid var(--role-del); }
 
 .player-card .player-number {
   min-width: 28px;
   height: 28px;
-  background: #333;
-  color: #fff;
+  background: var(--timba-black);
+  color: var(--timba-gold-soft);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -73,12 +76,12 @@
 .player-card .player-role {
   font-size: 0.65rem;
   font-weight: 600;
-  color: #aaa;
+  color: var(--timba-muted);
   text-transform: uppercase;
 }
 
 .all-assigned {
-  color: #888;
+  color: var(--timba-muted);
   font-size: 0.8rem;
   text-align: center;
   padding: 0.5rem;

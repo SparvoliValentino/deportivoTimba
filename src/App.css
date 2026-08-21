@@ -10,46 +10,60 @@ body {
 .app {
   display: flex;
   flex-direction: column;
-  background: #f0f2f5;
+  background: var(--timba-canvas);
   min-height: 100dvh;
 }
 
 header {
-  background: #1a472a;
-  color: #fff;
-  padding: 0.55rem 1rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  background: var(--timba-black);
+  color: var(--timba-gold-soft);
+  padding: 0.55rem 10px;
+  border-bottom: 3px solid var(--timba-gold);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   flex-shrink: 0;
 }
 
 header h1 {
   margin: 0;
   font-size: 0.95rem;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
 }
 
-/* ── Mobile: pitch height fijo, resto fluye naturalmente ── */
+/* ── Mobile: gutter de 10px, resto fluye naturalmente ── */
 .layout {
   display: flex;
   flex-direction: column;
   flex: 1;
+  padding: 10px;
+  gap: 10px;
 }
 
 .field-section {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  gap: 10px;
 }
 
+/* El SVG usa preserveAspectRatio="meet", asi que se dibuja centrado y
+   deja barras si el wrapper no respeta el viewBox 100x110. La
+   .positions-overlay se mide contra el wrapper, no contra el area
+   pintada, asi que cualquier barra desalinea las drop zones. Fijando la
+   proporcion exacta el letterbox desaparece y las posiciones caen donde
+   corresponde. 56dvh pasa a ser el techo de altura, no la altura fija. */
 .pitch-wrapper {
-  width: 100%;
-  height: 56dvh;
+  width: min(100%, calc(56dvh * 100 / 110));
+  aspect-ratio: 100 / 110;
+  height: auto;
+  margin: 0 auto;
 }
 
 .sidebar {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  padding: 0.5rem;
+  padding: 0;
 }
 
 /* ── Formation buttons ── */
@@ -69,13 +83,14 @@ header h1 {
   display: flex;
   align-items: center;
   gap: 6px;
-  background: #1a472a;
-  color: #fff;
+  background: var(--timba-black-soft);
+  color: var(--timba-cream);
   padding: 6px 12px;
   border-radius: 20px;
   font-size: 0.875rem;
   font-weight: 600;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--timba-gold);
   cursor: grabbing;
   white-space: nowrap;
 }
@@ -91,11 +106,11 @@ header h1 {
   font-size: 0.75rem;
 }
 
-.drag-overlay[data-role="ARQ"] { background: #f39c12; }
-.drag-overlay[data-role="DEF"] { background: #2980b9; }
-.drag-overlay[data-role="EXT"] { background: #8e44ad; }
-.drag-overlay[data-role="MID"] { background: #27ae60; }
-.drag-overlay[data-role="DEL"] { background: #c0392b; }
+.drag-overlay[data-role="ARQ"] { background: var(--role-arq); }
+.drag-overlay[data-role="DEF"] { background: var(--role-def); }
+.drag-overlay[data-role="EXT"] { background: var(--role-ext); }
+.drag-overlay[data-role="MID"] { background: var(--role-mid); }
+.drag-overlay[data-role="DEL"] { background: var(--role-del); }
 
 /* ── Desktop (≥769px) ── */
 @media (min-width: 769px) {
